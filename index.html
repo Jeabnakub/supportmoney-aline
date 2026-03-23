@@ -197,6 +197,84 @@
       align-items: center;
       width: 100%;
     }
+
+    /* Glow effect on card numbers */
+    #employer-count, #worker-count {
+      position: relative;
+    }
+
+    #employer-count::before, #worker-count::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(circle, rgba(56,189,248,0.3), transparent);
+      border-radius: 50%;
+      animation: glow-pulse 3s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    }
+
+    /* Card shimmer effect */
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2), transparent 70%);
+      animation: shimmer 8s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translate(-100%, -100%) rotate(45deg); }
+      100% { transform: translate(100%, 100%) rotate(45deg); }
+    }
+
+    /* Floating animation for icons */
+    .glass-card i {
+      animation: float-icon 3s ease-in-out infinite;
+    }
+
+    @keyframes float-icon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Text glow effect */
+    .stat-number {
+      text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+    }
+
+    /* Link card gradient animation */
+    .link-card {
+      background-size: 200% 200%;
+      animation: card-gradient-shift 6s ease infinite;
+    }
+
+    @keyframes card-gradient-shift {
+      0%, 100% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+    }
+
+    /* Pulsing dot animation enhancement */
+    .clock-dot {
+      box-shadow: 0 0 6px rgba(6,182,212,0.6), 0 0 12px rgba(6,182,212,0.3);
+    }
   </style>
   <style>body { box-sizing: border-box; }</style>
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
@@ -223,35 +301,25 @@
     </div>
    </header><!-- Main Content -->
    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10"><!-- Info Cards Row -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-14 animate-float-in delay-2">
-     <div class="glass-card rounded-2xl p-5 sm:p-6 text-center shadow-md">
-      <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-sky-50 flex items-center justify-center"><i data-lucide="file-text" class="w-6 h-6 text-sky-600"></i>
+    <div class="flex flex-col sm:flex-row gap-6 sm:gap-8 mb-12 sm:mb-14 animate-float-in delay-2 justify-center">
+     <div class="glass-card rounded-2xl p-8 sm:p-10 text-center shadow-lg w-full sm:w-80">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-emerald-50 flex items-center justify-center"><i data-lucide="building-2" class="w-8 h-8 text-emerald-600"></i>
       </div>
       <div class="text-sky-800 font-bold text-sm">
-       ทะเบียนคุม
+       นายจ้าง
       </div>
-      <div class="text-slate-500 text-xs mt-1">
-       การจ่ายคืนเงินหลักประกัน
+      <div id="employer-count" class="text-2xl font-extrabold text-emerald-600 mt-2">
+       <span class="inline-flex items-center gap-1"><i data-lucide="loader" class="w-5 h-5 animate-spin"></i> กำลังโหลด...</span>
       </div>
      </div>
-     <div class="glass-card rounded-2xl p-5 sm:p-6 text-center shadow-md">
-      <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-50 flex items-center justify-center"><i data-lucide="users" class="w-6 h-6 text-emerald-600"></i>
+     <div class="glass-card rounded-2xl p-8 sm:p-10 text-center shadow-lg w-full sm:w-80">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-cyan-50 flex items-center justify-center"><i data-lucide="users" class="w-8 h-8 text-cyan-600"></i>
       </div>
       <div class="text-sky-800 font-bold text-sm">
-       คนต่างด้าวรายบุคคล
+       แรงงานต่างด้าว
       </div>
-      <div class="text-slate-500 text-xs mt-1">
-       Individual Foreign Workers
-      </div>
-     </div>
-     <div class="glass-card rounded-2xl p-5 sm:p-6 text-center shadow-md">
-      <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-amber-50 flex items-center justify-center"><i data-lucide="shield-check" class="w-6 h-6 text-amber-600"></i>
-      </div>
-      <div class="text-sky-800 font-bold text-sm">
-       eWorkPermit
-      </div>
-      <div class="text-slate-500 text-xs mt-1">
-       ระบบใบอนุญาตทำงานอิเล็กทรอนิกส์
+      <div id="worker-count" class="text-3xl font-extrabold text-cyan-600 mt-2">
+       <span class="inline-flex items-center gap-1"><i data-lucide="loader" class="w-5 h-5 animate-spin"></i> กำลังโหลด...</span>
       </div>
      </div>
     </div><!-- Link Cards Section -->
@@ -328,6 +396,75 @@
 
     updateThaiClock();
     setInterval(updateThaiClock, 1000);
+
+    // === Fetch Employer Count and Total Worker Records from Google Sheet ===
+    async function fetchCounts() {
+      const SHEET_ID = '1exIFfOxnX-YI0-260pqcvYhDgIh7z4NnXDAUxuIx5dQ';
+      const GID = '776041975';
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${GID}`;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Network response was not ok');
+        
+        const text = await response.text();
+        const match = text.match(/\/\*O_o\*\/\s*google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+        
+        if (!match || !match[1]) {
+          throw new Error('Could not parse Google Sheets response');
+        }
+        
+        const data = JSON.parse(match[1]);
+        const rows = data.table?.rows || [];
+        
+        // Column G is index 6 (0-based: A=0, B=1, C=2, D=3, E=4, F=5, G=6)
+        const employers = new Set();
+        let totalWorkers = 0;
+        
+        rows.forEach(row => {
+          const cells = row.c || [];
+          const employerCell = cells[6]; // Column G
+          if (employerCell && employerCell.v) {
+            const employer = String(employerCell.v).trim();
+            if (employer) {
+              employers.add(employer);
+              totalWorkers++; // Count each row as one worker record
+            }
+          }
+        });
+        
+        const uniqueEmployers = employers.size;
+        
+        // Update employer count
+        const employerCountEl = document.getElementById('employer-count');
+        if (employerCountEl) {
+          employerCountEl.innerHTML = `<span class="font-bold">${uniqueEmployers.toLocaleString('th-TH')}</span><span class="block text-xs font-normal text-slate-600 mt-1">ราย</span>`;
+        }
+        
+        // Update worker count
+        const workerCountEl = document.getElementById('worker-count');
+        if (workerCountEl) {
+          workerCountEl.innerHTML = `<span class="font-bold">${totalWorkers.toLocaleString('th-TH')}</span><span class="block text-xs font-normal text-slate-600 mt-1">คน</span>`;
+        }
+      } catch (error) {
+        console.error('Error fetching counts:', error);
+        
+        const employerCountEl = document.getElementById('employer-count');
+        if (employerCountEl) {
+          employerCountEl.innerHTML = '<span class="text-slate-500">ไม่สามารถโหลดได้</span>';
+        }
+        
+        const workerCountEl = document.getElementById('worker-count');
+        if (workerCountEl) {
+          workerCountEl.innerHTML = '<span class="text-slate-500">ไม่สามารถโหลดได้</span>';
+        }
+      }
+    }
+
+    // Fetch on load with retry
+    fetchCounts();
+    // Retry after 2 seconds in case of temporary network issues
+    setTimeout(fetchCounts, 2000);
 
     // === Lucide Icons ===
     lucide.createIcons();
@@ -426,5 +563,5 @@
       });
     }
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e05ffc8c2224d99',t:'MTc3NDE5MDkyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e0ed6b6310445cf',t:'MTc3NDI4MzYxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
